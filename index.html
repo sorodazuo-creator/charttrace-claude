@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="ChartTrace C">
+<meta name="format-detection" content="telephone=no">
+<title>ChartTrace（Claude版）</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-180.png">
+<link rel="stylesheet" href="style.css">
+<script src="assets.js"></script>
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<svg id="chart" aria-label="海図重ね合わせ図"></svg>
+
+<header id="bar">
+  <div id="title"><b id="t-chart"></b> <b id="t-item"></b> <span id="t-kind"></span></div>
+  <div id="badge">試験用・境界未確定・転記不可</div>
+  <button id="lock"><i></i><span></span></button>
+  <button id="toggle-panel" aria-expanded="true">操作部を収納</button>
+</header>
+
+<div id="side">
+  <section id="panel">
+    <nav id="tabs">
+      <button data-tab="show">表示</button><button data-tab="pos">位置</button><button data-tab="cal">校正</button><button data-tab="info">通報</button><button data-tab="save">保存</button>
+    </nav>
+    <div class="scroll">
+      <div class="tab" id="tab-show">
+        <h3>背景</h3>
+        <div class="row" data-group="theme"><button data-v="white">白地</button><button data-v="black">黒地</button></div>
+        <h3>表示する層</h3>
+        <div class="row wrap" id="layers">
+          <button data-layer="grid">格子</button><button data-layer="labels">座標</button><button data-layer="area">区域</button><button data-layer="aux">補助円</button><button data-layer="calib">校正目盛</button>
+        </div>
+        <h3>格子の太さ</h3>
+        <div class="row" data-group="gridWidth"><button data-v="std">標準</button><button data-v="bold">太</button><button data-v="triple">3倍</button></div>
+        <h3>区域線の太さ</h3>
+        <div class="row" data-group="areaWidth"><button data-v="std">標準</button><button data-v="bold">太</button><button data-v="triple">3倍</button></div>
+        <h3>格子の色</h3><div class="row" id="sw-grid"></div>
+        <h3>区域線の色</h3><div class="row" id="sw-area"></div>
+        <p class="note">線の中心が位置の基準です。3倍は実機未試験です。</p>
+      </div>
+      <div class="tab" id="tab-pos">
+        <p class="unlock-hint">固定中です。変更するには、上の「固定中」を2秒長押しして解除してください。</p>
+        <p>図を指でドラッグするか、矢印で動かします。</p>
+        <div class="row" data-group="step"><button data-v="0.2">0.2 mm</button><button data-v="1">1 mm</button><button data-v="5">5 mm</button></div>
+        <div id="nudge">
+          <button data-dx="0" data-dy="-1" data-edit aria-label="上へ">▲</button><button data-dx="-1" data-dy="0" data-edit aria-label="左へ">◀</button><button data-dx="1" data-dy="0" data-edit aria-label="右へ">▶</button><button data-dx="0" data-dy="1" data-edit aria-label="下へ">▼</button>
+        </div>
+        <button id="recenter" data-edit>初期の位置に戻す</button>
+        <p class="note">紙が傾いているときは、紙の側を回して合わせてください。</p>
+      </div>
+      <div class="tab" id="tab-cal">
+        <p class="unlock-hint">固定中です。変更するには、上の「固定中」を2秒長押しして解除してください。</p>
+        <h3>1. 端末の校正</h3>
+        <p id="cal-status"></p>
+        <label>横線の実測<span><input id="cal-l" inputmode="decimal" autocomplete="off" data-edit> mm</span></label>
+        <button id="cal-apply" data-edit>この実測値で倍率を補正</button>
+        <h3>2. 補正後の再測定（記録）</h3>
+        <label>横<span><input id="chk-h" inputmode="decimal" autocomplete="off" data-edit> mm</span></label>
+        <label>縦<span><input id="chk-v" inputmode="decimal" autocomplete="off" data-edit> mm</span></label>
+        <button id="chk-save" data-edit>再測定値を記録</button>
+        <h3>倍率の微調整</h3>
+        <div class="row"><button data-scale="0.999" data-edit>−0.1%</button><button data-scale="1.001" data-edit>＋0.1%</button></div>
+        <button id="cal-load" data-edit>この表示条件の保存値を使う</button>
+        <button id="cal-reset" data-edit>端末校正を初期化</button>
+        <h3>3. 海図の縮尺 <span id="ms-chart"></span></h3>
+        <label>緯度の下限<span><input id="ms-1" autocomplete="off" autocapitalize="characters" data-edit></span></label>
+        <label>緯度の上限<span><input id="ms-2" autocomplete="off" autocapitalize="characters" data-edit></span></label>
+        <label>紙海図での実測<span><input id="ms-mm" inputmode="decimal" autocomplete="off" data-edit> mm</span></label>
+        <button id="ms-save" data-edit>海図の縮尺を設定</button>
+        <p class="note">定規による近似値です。海図の公称縮尺ではありません。</p>
+      </div>
+      <div class="tab" id="tab-info"></div>
+      <div class="tab" id="tab-save">
+        <p id="offline-status">オフライン準備を確認中…</p>
+        <button id="apply-update" hidden data-edit>新しい版に切り替える</button>
+        <h3>図形データ（この端末の中だけに保存）</h3>
+        <select id="doc-select" data-edit></select>
+        <label class="file">図形データを読み込む<input type="file" id="doc-file" accept=".json,application/json" data-edit></label>
+        <button id="doc-delete" data-edit>選択中の図形データを削除</button>
+        <h3>設定の控え</h3>
+        <button id="export">設定をファイルに書き出す</button>
+        <label class="file">設定ファイルを読み戻す<input type="file" id="import" accept=".json,application/json" data-edit></label>
+        <p id="condition" class="note"></p>
+        <p class="note">ChartTrace Claude版 0.1.1（試作）</p>
+      </div>
+    </div>
+  </section>
+  <div id="alerts" role="status"></div>
+</div>
+</body>
+</html>
