@@ -36,7 +36,9 @@ export function readNotice(raw) {
   need(raw.chart?.projection === 'mercator', '海図の図法がメルカトルと確認されていません');
   need(raw.chart?.datum === 'WGS84', '海図の測地系がWGS84と確認されていません');
   str(raw, 'kind', '通報種別'); str(raw, 'kindLabel', '通報種別の表示名');
-  need(Array.isArray(raw.dates) && raw.dates.length > 0 && raw.dates.every(d => typeof d === 'string' && validDate(d))
+  // 訓練区域は形だけを示すデータ。日付は持たせず、空の一覧で明示させる
+  if (raw.kind === 'training-area') need(Array.isArray(raw.dates) && raw.dates.length === 0, '訓練区域のデータに日付は入れられません（dates: []）');
+  else need(Array.isArray(raw.dates) && raw.dates.length > 0 && raw.dates.every(d => typeof d === 'string' && validDate(d))
     && new Set(raw.dates).size === raw.dates.length, '適用日が不正です');
   for (const k of ['text', 'unresolved'])
     need(Array.isArray(raw[k]) && raw[k].length > 0 && raw[k].every(s => typeof s === 'string'), `${k === 'text' ? '通報本文' : '未確認事項'}がありません`);

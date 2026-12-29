@@ -121,12 +121,13 @@ function fillForms() {
   const list = a => { const u = add('ul', ''); for (const t of a) { const li = document.createElement('li'); li.textContent = t; u.append(li); } };
   add('p', '試験用・境界未確定・転記不可', 'warn');
   add('p', `海図 ${r.chart.number}　${r.source.item}`); add('p', r.source.title);
-  add('h3', '通報種別'); add('p', r.kindLabel);
+  add('h3', '種別'); add('p', r.kindLabel);
   if (r.kind === 'exercise-cancelled') add('p', '恒久的な区域の新設・消去を示すものではありません。', 'note');
-  add('h3', `対象日（${r.dates.length}日・個別指定）`);
-  list(r.dates.map(d => { const [y, mo, da] = d.split('-').map(Number); return `${y}年${mo}月${da}日（${'日月火水木金土'[new Date(Date.UTC(y, mo - 1, da)).getUTCDay()]}）`; }));
+  if (r.kind === 'training-area') add('p', '区域の形だけを示します。演習の有無・中止日・通報が有効かどうかは示しません。最新の水路通報で確認してください。', 'warn');
+  if (r.dates.length) add('h3', `対象日（${r.dates.length}日・個別指定）`);
+  if (r.dates.length) list(r.dates.map(d => { const [y, mo, da] = d.split('-').map(Number); return `${y}年${mo}月${da}日（${'日月火水木金土'[new Date(Date.UTC(y, mo - 1, da)).getUTCDay()]}）`; }));
   add('h3', '未確認事項'); list(r.unresolved);
-  add('h3', '通報本文'); r.text.forEach(t => add('p', t));
+  add('h3', '本文'); r.text.forEach(t => add('p', t));
   add('h3', '出典'); list([r.source.publisher, r.source.issue, r.source.cancels, r.source.origin && `出所：${r.source.origin}`, r.source.transcribedFrom, r.chart.confirmedBy].filter(x => typeof x === 'string'));
   add('p', '破線＝未確定の境界、灰色の点線＝作図用の補助円', 'note');
 }
