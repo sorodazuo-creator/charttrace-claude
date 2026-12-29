@@ -94,9 +94,9 @@ export const THEMES = {
 };
 export const WIDTHS = { std: 0.35, bold: 0.7, triple: 1.05 }; // mm
 export const defaultDisplay = () => ({
-  theme: 'white', gridWidth: 'bold', areaWidth: 'triple',
+  theme: 'white', gridWidth: 'std', areaWidth: 'triple',
   colors: { white: { grid: '#000000', area: '#ff0000' }, black: { grid: '#ffffff', area: '#00ffff' } },
-  layers: { grid: true, labels: true, area: true, aux: true, calib: true },
+  layers: { grid: true, labels: true, area: true, points: true, aux: true, calib: true },
 });
 export const defaultState = () => ({ v: 1, docId: null, docs: {}, charts: {}, calib: {}, view: null, display: defaultDisplay() });
 

@@ -59,6 +59,13 @@ export function draw(svg, model, view, display, vp) {
       mark('C', model.C, 9, 22, 'C 中心'); mark('P', model.P, 9, 20, 'P 起点'); mark('Q', model.Q, -8, 24, 'Q 計算点', 'end');
       el(g, 'text', { id: 'east-open', x: X(model.E.x) - 8, y: Y(model.E.y) + 20, fill: c.area, stroke: display.theme === 'white' ? '#fff' : '#000', 'stroke-width': 4, 'paint-order': 'stroke', 'font-size': 17, 'text-anchor': 'end' }, '東端 未確定（陸岸）');
     }
+    if (L.points) { // 紙を透かしても点を追えるよう、中心をあけた十字を描く
+      const g = el(svg, 'g', { id: 'l-points', stroke: ink, 'stroke-width': .8 * s });
+      for (const id of ['C', 'P', 'Q']) for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+        const x = X(model[id].x), y = Y(model[id].y);
+        el(g, 'line', { 'data-pt': id, x1: x + dx * 1.5 * s, y1: y + dy * 1.5 * s, x2: x + dx * 7 * s, y2: y + dy * 7 * s });
+      }
+    }
     if (L.calib) { // 格子外に置く、海図縮尺の確認用寸法線
       const g = el(svg, 'g', { id: 'l-span', stroke: ink, fill: ink }), x = x1 + 4 * s, { y1: a, y2: b, measurement: m } = model.span;
       el(g, 'line', { id: 'span', x1: x, x2: x, y1: Y(a), y2: Y(b), 'stroke-width': 1.5 });
