@@ -46,7 +46,7 @@
         <div class="row" data-group="areaWidth"><button data-v="std">標準</button><button data-v="bold">太</button><button data-v="triple">3倍</button></div>
         <h3>格子の色</h3><div class="row" id="sw-grid"></div>
         <h3>区域線の色</h3><div class="row" id="sw-area"></div>
-        <p class="note">線の中心が位置の基準です。3倍は実機未試験です。</p>
+        <p class="note">線の中心が位置の基準です。</p>
       </div>
       <div class="tab" id="tab-pos">
         <p class="unlock-hint">固定中です。変更するには、上の「固定中」を2秒長押しして解除してください。</p>
@@ -62,6 +62,7 @@
         <p class="unlock-hint">固定中です。変更するには、上の「固定中」を2秒長押しして解除してください。</p>
         <h3>1. 端末の校正</h3>
         <p id="cal-status"></p>
+        <p id="cal-scale" class="note"></p>
         <label>横線の実測<span><input id="cal-l" inputmode="decimal" autocomplete="off" data-edit> mm</span></label>
         <button id="cal-apply" data-edit>この実測値で倍率を補正</button>
         <h3>2. 補正後の再測定（記録）</h3>
@@ -69,6 +70,7 @@
         <label>縦<span><input id="chk-v" inputmode="decimal" autocomplete="off" data-edit> mm</span></label>
         <button id="chk-save" data-edit>再測定値を記録</button>
         <h3>倍率の微調整</h3>
+        <p class="note">押すと実寸が変わります。押したら縦横を測り直してください。</p>
         <div class="row"><button data-scale="0.999" data-edit>−0.1%</button><button data-scale="1.001" data-edit>＋0.1%</button></div>
         <button id="cal-load" data-edit>この表示条件の保存値を使う</button>
         <button id="cal-reset" data-edit>端末校正を初期化</button>
@@ -91,7 +93,7 @@
         <button id="export">設定をファイルに書き出す</button>
         <label class="file">設定ファイルを読み戻す<input type="file" id="import" accept=".json,application/json" data-edit></label>
         <p id="condition" class="note"></p>
-        <p class="note">ChartTrace Claude版 0.1.1（試作）</p>
+        <p class="note">ChartTrace Claude版 0.1.2（試作）</p>
       </div>
     </div>
   </section>

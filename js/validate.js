@@ -12,7 +12,7 @@ export function validDate(s) {
 export function parsePositive(text, min = 0, max = Infinity) {
   const s = String(text ?? '').normalize('NFKC').trim();
   if (!/^\d+(\.\d+)?$/.test(s) || !(+s > 0)) throw new Error('正の数だけを入力してください（単位は不要）');
-  if (+s < min || +s > max) throw new Error(`${min}～${max} の範囲で入力してください`);
+  if (+s < min || +s > max) throw new Error(`mmで、${min}～${max} の範囲で入力してください。${+s * 10 >= min && +s < min ? `${+s} cm なら ${Math.round(+s * 1000) / 100} と入力します。` : ''}`);
   return +s;
 }
 
@@ -94,7 +94,7 @@ export const THEMES = {
 };
 export const WIDTHS = { std: 0.35, bold: 0.7, triple: 1.05 }; // mm
 export const defaultDisplay = () => ({
-  theme: 'white', gridWidth: 'bold', areaWidth: 'std',
+  theme: 'white', gridWidth: 'bold', areaWidth: 'triple',
   colors: { white: { grid: '#000000', area: '#ff0000' }, black: { grid: '#ffffff', area: '#00ffff' } },
   layers: { grid: true, labels: true, area: true, aux: true, calib: true },
 });

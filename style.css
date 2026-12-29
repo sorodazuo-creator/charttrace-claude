@@ -12,7 +12,7 @@ button.on { background:var(--on); color:var(--ontext); border-color:var(--on); f
 button:disabled, input:disabled, select:disabled, .file:has(input:disabled) { opacity:.4; }
 :focus-visible { outline:3px solid #f90; outline-offset:1px; }
 
-#bar { position:fixed; left:0; right:0; top:0; padding:calc(env(safe-area-inset-top) + 4px) 8px 4px; display:flex; gap:10px; align-items:center; background:var(--ui); border-bottom:1px solid var(--line); }
+#bar { position:fixed; left:0; right:0; top:0; padding:calc(env(safe-area-inset-top) * 1.45 + 4px) 8px 4px; display:flex; gap:10px; align-items:center; background:var(--ui); border-bottom:1px solid var(--line); }
 #title { flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-size:18px; }
 #badge { background:#b00020; color:#fff; font-weight:700; padding:5px 10px; border-radius:6px; white-space:nowrap; }
 #lock { position:relative; overflow:hidden; min-width:190px; font-weight:700; white-space:nowrap; touch-action:none; }
@@ -22,7 +22,7 @@ button:disabled, input:disabled, select:disabled, .file:has(input:disabled) { op
 #lock.holding i { transform:scaleX(1); transition:transform 2s linear; }
 #toggle-panel { white-space:nowrap; }
 
-#side { position:fixed; right:0; top:calc(env(safe-area-inset-top) + 60px); bottom:calc(env(safe-area-inset-bottom) + 6px); width:334px; padding-right:6px; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; pointer-events:none; }
+#side { position:fixed; right:0; top:calc(env(safe-area-inset-top) * 1.45 + 60px); bottom:calc(env(safe-area-inset-bottom) + 6px); width:334px; padding-right:6px; display:flex; flex-direction:column; justify-content:flex-end; gap:6px; pointer-events:none; }
 #side > * { pointer-events:auto; }
 #panel { flex:1; min-height:0; display:flex; flex-direction:column; background:var(--ui); border:1px solid var(--line); border-radius:12px; overflow:hidden; }
 body.collapsed #panel { display:none; }

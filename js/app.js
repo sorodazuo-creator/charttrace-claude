@@ -98,6 +98,8 @@ function render() {
   const diff = n => { const e = Math.round((n - 100) * 100) / 100; return `${n} mm（${e > 0 ? '＋' : e < 0 ? '−' : '±'}${Math.abs(e)} mm）`; };
   $('cal-status').textContent = !c ? '未校正です。機種の公称値による仮の倍率で表示しています。'
     : !c.check ? '倍率を変更済み。縦横の再測定がまだです。' : `再測定済み：横 ${diff(c.check.h)}、縦 ${diff(c.check.v)}`;
+  const pc = Math.round((v.pxPerMm / NOMINAL - 1) * 10000) / 100;
+  $('cal-scale').textContent = `現在の倍率：公称値${pc ? `から ${pc > 0 ? '＋' : '−'}${Math.abs(pc).toFixed(2)}%` : 'のまま'}`;
   $('cal-load').hidden = !(state.calib[condition()] && condition() !== v.key);
   $('ms-chart').textContent = chartNo() ?? '（図形データなし）';
   $('t-chart').textContent = chartNo() ?? '図形データなし'; $('t-item').textContent = notice?.raw.source.item ?? ''; $('t-kind').textContent = notice?.raw.kindLabel ?? '';
@@ -287,7 +289,8 @@ async function offline() {
   };
   const ready = async () => { out.textContent = await cached() ? '✓ オフライン準備完了' : '⚠ オフライン準備が未完了です。通信できる場所で開き直してください。'; };
   try {
-    const reg = await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => { if (!navigator.serviceWorker.controller) throw e; });
+    // 通信がないときは更新を確認しない（OSが通信を求める表示を出すのを減らす）
+    const reg = !navigator.onLine && navigator.serviceWorker.controller ? null : await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).catch(e => { if (!navigator.serviceWorker.controller) throw e; });
     if (reg) {
       const offer = () => { if (reg.waiting && navigator.serviceWorker.controller) $('apply-update').hidden = false; };
       offer(); reg.addEventListener('updatefound', () => reg.installing?.addEventListener('statechange', offer));
